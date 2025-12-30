@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://bvpnynt0wo3dj"]
+
+[ext_resource type="PackedScene" uid="uid://d06d3oj7osvuh" path="res://bird.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://c4lhv8lrtwkao" path="res://pipe_spawner.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://owxciftpqcba" path="res://background_day.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://dy67goy3diidm" path="res://ground_floor-removebg-preview.png" id="4_1bvp3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(1108, 411)
+
+[node name="Main" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(235, 212)
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(131, -222)
+scale = Vector2(1.0322266, 1.2236328)
+texture = ExtResource("3_h2yge")
+
+[node name="PipeSpawner" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(290, 30)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(155, 278.5)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="Bird" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(834, 47)
+
+[node name="GroundFloorRemovebgPreview" type="Sprite2D" parent="."]
+position = Vector2(162, 986.00006)
+scale = Vector2(2.596, 3.381)
+texture = ExtResource("4_1bvp3")

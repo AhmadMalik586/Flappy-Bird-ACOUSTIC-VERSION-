@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddti8bo42jte6"]
+
+[ext_resource type="Script" uid="uid://c5gp2gnqjkg1d" path="res://main_menu.gd" id="1_06t4h"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 487.0
+offset_bottom = 853.0
+color = Color(0.039215688, 1, 1, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 276.0
+offset_right = 603.0
+offset_bottom = 394.0
+theme_override_constants/line_spacing = 8
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "Flappy Bird (acoustic version)
+                  by Ahmad"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 476.0
+offset_right = 488.0
+offset_bottom = 706.0
+theme_override_font_sizes/font_size = 40
+text = "START THE GAMMEEEE"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
